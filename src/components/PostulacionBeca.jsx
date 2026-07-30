@@ -1,15 +1,29 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import "./PostulacionBeca.css";
 
 function PostulacionBeca() {
   const [nombre, setNombre] = useState("");
   const [promedio, setPromedio] = useState("");
   const [estrato, setEstrato] = useState("");
-
   const [enviado, setEnviado] = useState(false);
+
+  const inputProm = useRef(null);
+  const inputNom = useRef(null);
+  const selectEstrato = useRef(null);
+
+  const validar = (el, msg) => {
+    if (el) { el.setCustomValidity(msg); el.reportValidity(); }
+    return false;
+  };
 
   const enviar = (e) => {
     e.preventDefault();
+    if (nombre === "") return validar(inputNom.current, "Completa este campo");
+    if (promedio === "") return validar(inputProm.current, "Completa este campo");
+    const num = parseFloat(promedio);
+    if (num < 1 || num > 6) return validar(inputProm.current, "Debe estar entre 1 y 6");
+    if (estrato === "") return validar(selectEstrato.current, "Selecciona una opción");
+    inputProm.current?.setCustomValidity("");
     setEnviado(true);
   };
 
@@ -48,18 +62,15 @@ function PostulacionBeca() {
         <p>Completa los datos para aplicar</p>
       </div>
 
-      <form onSubmit={enviar} className="beca-form">
+      <form onSubmit={enviar} className="beca-form" noValidate>
         <div className="campo">
           <label htmlFor="nombre">Nombre del estudiante</label>
           <input
             id="nombre"
             placeholder="Ej. María Pérez"
             value={nombre}
+            ref={inputNom}
             onChange={(e) => setNombre(e.target.value)}
-            onInvalid={(e) => {
-              if (e.target.validity.valueMissing) e.target.setCustomValidity("Este campo es obligatorio");
-            }}
-            onInput={(e) => e.target.setCustomValidity("")}
             required
           />
         </div>
@@ -67,20 +78,12 @@ function PostulacionBeca() {
         <div className="campo">
           <label htmlFor="promedio">Promedio acumulado</label>
           <input
+            ref={inputProm}
             id="promedio"
             type="number"
             placeholder="0.0 - 6.0"
-            min="1"
-            max="6"
-            step="0.1"
             value={promedio}
-            onChange={(e) => setPromedio(e.target.value)}
-            onInvalid={(e) => {
-              if (e.target.validity.valueMissing) e.target.setCustomValidity("Este campo es obligatorio");
-              if (e.target.validity.rangeOverflow) e.target.setCustomValidity("El máximo permitido es 6");
-              if (e.target.validity.rangeUnderflow) e.target.setCustomValidity("El mínimo permitido es 1");
-            }}
-            onInput={(e) => e.target.setCustomValidity("")}
+            onChange={(e) => { setPromedio(e.target.value); e.target.setCustomValidity(""); }}
             required
           />
         </div>
@@ -90,11 +93,8 @@ function PostulacionBeca() {
           <select
             id="estrato"
             value={estrato}
+            ref={selectEstrato}
             onChange={(e) => setEstrato(e.target.value)}
-            onInvalid={(e) => {
-              if (e.target.validity.valueMissing) e.target.setCustomValidity("Selecciona un estrato");
-            }}
-            onInput={(e) => e.target.setCustomValidity("")}
             required
           >
             <option value="">-- Selecciona --</option>

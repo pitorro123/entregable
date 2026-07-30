@@ -1,4 +1,4 @@
-import PostulacionBeca from "./PostulacionBeca";
+import PostulacionBeca from "./components/PostulacionBeca";
 import "./App.css";
 
 function App() {

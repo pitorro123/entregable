@@ -26,8 +26,7 @@ function PostulacionBeca() {
     return (
       <div className="beca-card">
         <div className="exito">
-          <div className="exito-icon">✅</div>
-          <h2>¡Postulación enviada!</h2>
+          <h2>Postulación enviada</h2>
           <p>Hemos recibido tu solicitud correctamente.</p>
           <div className="exito-resumen">
             <div><span>Nombre</span> {nombre}</div>
@@ -45,7 +44,6 @@ function PostulacionBeca() {
   return (
     <div className="beca-card">
       <div className="beca-header">
-        <div className="beca-icon">🎓</div>
         <h2>Postulación a Beca</h2>
         <p>Completa los datos para aplicar</p>
       </div>
@@ -94,7 +92,7 @@ function PostulacionBeca() {
 
         {mal && (
           <div className="alerta">
-            <span>⚠️</span> El promedio mínimo para postulación es <strong>3.5</strong>
+            El promedio mínimo para postulación es 3.5
           </div>
         )}
 

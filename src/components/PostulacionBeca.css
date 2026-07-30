@@ -1,0 +1,118 @@
+.beca-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 40px 36px;
+  max-width: 420px;
+  margin: 60px auto;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.beca-header {
+  margin-bottom: 32px;
+}
+
+.beca-icon {
+  font-size: 48px;
+  margin-bottom: 8px;
+}
+
+.beca-header h2 {
+  margin: 0 0 4px;
+  font-size: 24px;
+  color: var(--text-h);
+}
+
+.beca-header p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.beca-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  text-align: left;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-h);
+}
+
+.campo input,
+.campo select {
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: inherit;
+  background: var(--bg);
+  color: var(--text-h);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+
+.campo input:focus,
+.campo select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+
+.campo input::placeholder {
+  color: var(--text);
+  opacity: 0.6;
+}
+
+.alerta {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .alerta {
+    background: #451a1a;
+    color: #fca5a5;
+    border-color: #7f1d1d;
+  }
+}
+
+.btn-enviar {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  background: var(--accent);
+  color: white;
+  transition: opacity 0.2s, transform 0.15s;
+  margin-top: 4px;
+}
+
+.btn-enviar:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.btn-enviar:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

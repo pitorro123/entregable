@@ -1,4 +1,5 @@
 import { useState } from "react";
+import "./PostulacionBeca.css";
 
 function PostulacionBeca() {
   const [nombre, setNombre] = useState("");
@@ -7,7 +8,7 @@ function PostulacionBeca() {
 
   const enviar = (e) => {
     e.preventDefault();
-    alert(`Nombre: ${nombre}\nPromedio: ${promedio}\nEstrato: ${estrato}`);
+    alert(`Postulación registrada\n\nNombre: ${nombre}\nPromedio: ${promedio}\nEstrato: ${estrato}`);
     setNombre("");
     setPromedio("");
     setEstrato("");
@@ -16,16 +17,66 @@ function PostulacionBeca() {
   const mal = promedio !== "" && parseFloat(promedio) < 3.5;
 
   return (
-    <form onSubmit={enviar}>
-      <input placeholder="Nombre" value={nombre} onChange={(e) => setNombre(e.target.value)} required />
-      <input type="number" placeholder="Promedio" value={promedio} onChange={(e) => setPromedio(e.target.value)} required />
-      <select value={estrato} onChange={(e) => setEstrato(e.target.value)} required>
-        <option value="">Estrato</option>
-        {[1, 2, 3, 4, 5, 6].map((e) => <option key={e}>{e}</option>)}
-      </select>
-      {mal && <p style={{ color: "red" }}>Minimo 3.5</p>}
-      <button disabled={mal}>Enviar</button>
-    </form>
+    <div className="beca-card">
+      <div className="beca-header">
+        <div className="beca-icon">🎓</div>
+        <h2>Postulación a Beca</h2>
+        <p>Completa los datos para aplicar</p>
+      </div>
+
+      <form onSubmit={enviar} className="beca-form">
+        <div className="campo">
+          <label htmlFor="nombre">Nombre del estudiante</label>
+          <input
+            id="nombre"
+            placeholder="Ej. María Pérez"
+            value={nombre}
+            onChange={(e) => setNombre(e.target.value)}
+            required
+          />
+        </div>
+
+        <div className="campo">
+          <label htmlFor="promedio">Promedio acumulado</label>
+          <input
+            id="promedio"
+            type="number"
+            placeholder="0.0 - 6.0"
+            min="1"
+            max="6"
+            step="0.1"
+            value={promedio}
+            onChange={(e) => setPromedio(e.target.value)}
+            required
+          />
+        </div>
+
+        <div className="campo">
+          <label htmlFor="estrato">Estrato socioeconómico</label>
+          <select
+            id="estrato"
+            value={estrato}
+            onChange={(e) => setEstrato(e.target.value)}
+            required
+          >
+            <option value="">-- Selecciona --</option>
+            {[1, 2, 3, 4, 5, 6].map((e) => (
+              <option key={e} value={e}>{e}</option>
+            ))}
+          </select>
+        </div>
+
+        {mal && (
+          <div className="alerta">
+            <span>⚠️</span> El promedio mínimo para postulación es <strong>3.5</strong>
+          </div>
+        )}
+
+        <button type="submit" className="btn-enviar" disabled={mal}>
+          {mal ? "Promedio insuficiente" : "Enviar postulación"}
+        </button>
+      </form>
+    </div>
   );
 }
 

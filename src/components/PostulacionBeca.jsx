@@ -6,15 +6,41 @@ function PostulacionBeca() {
   const [promedio, setPromedio] = useState("");
   const [estrato, setEstrato] = useState("");
 
+  const [enviado, setEnviado] = useState(false);
+
   const enviar = (e) => {
     e.preventDefault();
-    alert(`Postulación registrada\n\nNombre: ${nombre}\nPromedio: ${promedio}\nEstrato: ${estrato}`);
+    setEnviado(true);
+  };
+
+  const reiniciar = () => {
     setNombre("");
     setPromedio("");
     setEstrato("");
+    setEnviado(false);
   };
 
   const mal = promedio !== "" && parseFloat(promedio) < 3.5;
+
+  if (enviado) {
+    return (
+      <div className="beca-card">
+        <div className="exito">
+          <div className="exito-icon">✅</div>
+          <h2>¡Postulación enviada!</h2>
+          <p>Hemos recibido tu solicitud correctamente.</p>
+          <div className="exito-resumen">
+            <div><span>Nombre</span> {nombre}</div>
+            <div><span>Promedio</span> {promedio}</div>
+            <div><span>Estrato</span> {estrato}</div>
+          </div>
+          <button className="btn-reiniciar" onClick={reiniciar}>
+            Postular otra vez
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="beca-card">

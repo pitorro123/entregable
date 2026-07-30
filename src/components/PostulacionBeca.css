@@ -93,6 +93,73 @@
   }
 }
 
+.exito {
+  animation: fadeIn 0.4s ease;
+}
+
+.exito-icon {
+  font-size: 56px;
+  margin-bottom: 8px;
+}
+
+.exito h2 {
+  margin: 0 0 4px;
+  font-size: 24px;
+  color: var(--text-h);
+}
+
+.exito > p {
+  margin: 0 0 24px;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.exito-resumen {
+  background: var(--code-bg);
+  border-radius: 8px;
+  padding: 16px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.exito-resumen div {
+  font-size: 15px;
+  color: var(--text-h);
+}
+
+.exito-resumen span {
+  color: var(--text);
+  display: inline-block;
+  width: 80px;
+  font-weight: 500;
+}
+
+.btn-reiniciar {
+  padding: 12px 24px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  background: var(--bg);
+  color: var(--text-h);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.btn-reiniciar:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
 .btn-enviar {
   padding: 12px;
   border: none;

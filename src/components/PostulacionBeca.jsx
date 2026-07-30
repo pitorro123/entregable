@@ -70,8 +70,8 @@ function PostulacionBeca() {
             placeholder="Ej. María Pérez"
             value={nombre}
             ref={inputNom}
-            onChange={(e) => setNombre(e.target.value)}
-            required
+            onChange={(e) => { setNombre(e.target.value); e.target.setCustomValidity(""); }}
+            aria-required="true"
           />
         </div>
 
@@ -84,7 +84,7 @@ function PostulacionBeca() {
             placeholder="0.0 - 6.0"
             value={promedio}
             onChange={(e) => { setPromedio(e.target.value); e.target.setCustomValidity(""); }}
-            required
+            aria-required="true"
           />
         </div>
 
@@ -94,8 +94,8 @@ function PostulacionBeca() {
             id="estrato"
             value={estrato}
             ref={selectEstrato}
-            onChange={(e) => setEstrato(e.target.value)}
-            required
+            onChange={(e) => { setEstrato(e.target.value); e.target.setCustomValidity(""); }}
+            aria-required="true"
           >
             <option value="">-- Selecciona --</option>
             {[1, 2, 3, 4, 5, 6].map((e) => (

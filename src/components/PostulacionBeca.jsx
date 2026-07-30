@@ -56,6 +56,8 @@ function PostulacionBeca() {
             placeholder="Ej. María Pérez"
             value={nombre}
             onChange={(e) => setNombre(e.target.value)}
+            onInvalid={(e) => e.target.setCustomValidity("Campo obligatorio")}
+            onInput={(e) => e.target.setCustomValidity("")}
             required
           />
         </div>
@@ -71,6 +73,8 @@ function PostulacionBeca() {
             step="0.1"
             value={promedio}
             onChange={(e) => setPromedio(e.target.value)}
+            onInvalid={(e) => e.target.setCustomValidity("El promedio debe estar entre 1 y 6")}
+            onInput={(e) => e.target.setCustomValidity("")}
             required
           />
         </div>
@@ -81,6 +85,8 @@ function PostulacionBeca() {
             id="estrato"
             value={estrato}
             onChange={(e) => setEstrato(e.target.value)}
+            onInvalid={(e) => e.target.setCustomValidity("Selecciona un estrato")}
+            onInput={(e) => e.target.setCustomValidity("")}
             required
           >
             <option value="">-- Selecciona --</option>

@@ -1,11 +1,11 @@
 .beca-card {
-  background: #f0fdf4;
-  border: 1px solid #bbf7d0;
+  background: var(--bg);
+  border: 1px solid var(--border);
   border-radius: 16px;
   padding: 40px 36px;
   max-width: 420px;
   margin: 60px auto;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  box-shadow: var(--shadow);
   text-align: center;
 }
 
@@ -16,13 +16,13 @@
 .beca-header h2 {
   margin: 0 0 4px;
   font-size: 24px;
-  color: #166534;
+  color: var(--text-h);
 }
 
 .beca-header p {
   margin: 0;
   font-size: 15px;
-  color: #4ade80;
+  color: var(--text);
 }
 
 .beca-form {
@@ -41,30 +41,31 @@
 .campo label {
   font-size: 14px;
   font-weight: 500;
-  color: #166534;
+  color: var(--text-h);
 }
 
 .campo input,
 .campo select {
   padding: 10px 14px;
-  border: 1px solid #bbf7d0;
+  border: 1px solid var(--border);
   border-radius: 8px;
   font-size: 15px;
   font-family: inherit;
-  background: white;
-  color: #166534;
+  background: var(--bg);
+  color: var(--text-h);
   transition: border-color 0.2s, box-shadow 0.2s;
   outline: none;
 }
 
 .campo input:focus,
 .campo select:focus {
-  border-color: #22c55e;
-  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.15);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-bg);
 }
 
 .campo input::placeholder {
-  color: #86efac;
+  color: var(--text);
+  opacity: 0.6;
 }
 
 .alerta {
@@ -76,6 +77,14 @@
   font-size: 14px;
 }
 
+@media (prefers-color-scheme: dark) {
+  .alerta {
+    background: #451a1a;
+    color: #fca5a5;
+    border-color: #7f1d1d;
+  }
+}
+
 .exito {
   animation: fadeIn 0.4s ease;
 }
@@ -83,17 +92,17 @@
 .exito h2 {
   margin: 0 0 4px;
   font-size: 24px;
-  color: #166534;
+  color: var(--text-h);
 }
 
 .exito > p {
   margin: 0 0 24px;
   font-size: 15px;
-  color: #4ade80;
+  color: var(--text);
 }
 
 .exito-resumen {
-  background: #dcfce7;
+  background: var(--code-bg);
   border-radius: 8px;
   padding: 16px;
   text-align: left;
@@ -105,11 +114,11 @@
 
 .exito-resumen div {
   font-size: 15px;
-  color: #166534;
+  color: var(--text-h);
 }
 
 .exito-resumen span {
-  color: #4ade80;
+  color: var(--text);
   display: inline-block;
   width: 80px;
   font-weight: 500;
@@ -117,20 +126,20 @@
 
 .btn-reiniciar {
   padding: 12px 24px;
-  border: 1px solid #bbf7d0;
+  border: 1px solid var(--border);
   border-radius: 8px;
   font-size: 15px;
   font-weight: 500;
   font-family: inherit;
   cursor: pointer;
-  background: white;
-  color: #166534;
+  background: var(--bg);
+  color: var(--text-h);
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .btn-reiniciar:hover {
-  border-color: #22c55e;
-  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.15);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-bg);
 }
 
 @keyframes fadeIn {
@@ -146,7 +155,7 @@
   font-weight: 600;
   font-family: inherit;
   cursor: pointer;
-  background: #22c55e;
+  background: var(--accent);
   color: white;
   transition: opacity 0.2s, transform 0.15s;
   margin-top: 4px;
